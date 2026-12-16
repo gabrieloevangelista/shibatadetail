@@ -57,9 +57,11 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
-    /* Added gradient background from black to dark gray */
-    background: linear-gradient(135deg, hsl(0, 0%, 5%) 0%, hsl(0, 0%, 10%) 50%, hsl(0, 0%, 15%) 100%);
+    @apply bg-background text-foreground antialiased selection:bg-primary/30 selection:text-white;
+    background-color: #09090b;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -15%, rgba(255, 26, 26, 0.12), transparent 70%),
+      linear-gradient(180deg, #09090b 0%, #0e0e11 50%, #121216 100%);
     min-height: 100vh;
   }
 

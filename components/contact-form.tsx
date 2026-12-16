@@ -105,8 +105,8 @@ export function ContactForm() {
             required
             value={formData.name}
             onChange={handleChange}
-            className={`w-full px-4 py-3 bg-background/50 border rounded-lg text-white placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${
-              errors.name ? "border-red-500" : "border-muted"
+            className={`w-full px-4 py-3 bg-black/40 border rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${
+              errors.name ? "border-red-500" : "border-white/[0.12]"
             }`}
             placeholder="Seu nome completo"
             aria-required="true"
@@ -130,8 +130,8 @@ export function ContactForm() {
             required
             value={formData.email}
             onChange={handleChange}
-            className={`w-full px-4 py-3 bg-background/50 border rounded-lg text-white placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${
-              errors.email ? "border-red-500" : "border-muted"
+            className={`w-full px-4 py-3 bg-black/40 border rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent ${
+              errors.email ? "border-red-500" : "border-white/[0.12]"
             }`}
             placeholder="seu@email.com"
             aria-required="true"
@@ -157,7 +157,7 @@ export function ContactForm() {
             name="phone"
             value={formData.phone}
             onChange={handleChange}
-            className="w-full px-4 py-3 bg-background/50 border border-muted rounded-lg text-white placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+            className="w-full px-4 py-3 bg-black/40 border border-white/[0.12] rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
             placeholder="(41) 99999-9999"
             aria-describedby="phone-help"
           />
@@ -174,7 +174,7 @@ export function ContactForm() {
             name="service"
             value={formData.service}
             onChange={handleChange}
-            className="w-full px-4 py-3 bg-background/50 border border-muted rounded-lg text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
+            className="w-full px-4 py-3 bg-black/40 border border-white/[0.12] rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent"
             aria-describedby="service-help"
           >
             <option value="">Selecione um serviço</option>
@@ -222,8 +222,8 @@ export function ContactForm() {
           rows={5}
           value={formData.message}
           onChange={handleChange}
-          className={`w-full px-4 py-3 bg-background/50 border rounded-lg text-white placeholder-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none ${
-            errors.message ? "border-red-500" : "border-muted"
+          className={`w-full px-4 py-3 bg-black/40 border rounded-xl text-white placeholder-white/40 focus:outline-none focus:ring-2 focus:ring-primary focus:border-transparent resize-none ${
+            errors.message ? "border-red-500" : "border-white/[0.12]"
           }`}
           placeholder="Conte-nos mais sobre o que você precisa..."
           aria-required="true"
@@ -339,7 +339,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-primary text-primary-foreground hover:bg-primary/90 focus:bg-primary/90 py-3 text-lg focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+        className="w-full bg-primary text-primary-foreground hover:bg-primary/90 focus:bg-primary/90 py-6 h-auto rounded-xl text-base font-semibold shadow-[0_0_28px_rgba(255,26,26,0.3)] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
         aria-describedby={submitStatus !== "idle" ? "submit-status" : undefined}
       >
         {isSubmitting ? "Enviando..." : "Enviar Mensagem"}

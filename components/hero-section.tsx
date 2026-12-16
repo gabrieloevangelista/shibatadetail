@@ -34,17 +34,20 @@ export function HeroSection() {
         <Header />
       </div>
 
-      <div className="flex-1 flex flex-col items-center relative z-10 max-w-lg md:max-w-[800px] lg:max-w-[940px] px-4 pt-24 justify-center my-0 mx-0 lg:space-y-0 gap-4 md:pt-9">
-        <h1 className="text-foreground text-2xl md:text-3xl lg:text-4xl font-semibold leading-tight py-0 my-0">
+      <div className="flex-1 flex flex-col items-center relative z-10 max-w-lg md:max-w-[820px] lg:max-w-[940px] px-4 pt-24 justify-center my-0 mx-0 gap-5 md:pt-12">
+        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
+          Estética Automotiva em Curitiba
+        </span>
+        <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] py-0 my-0">
           Excelência em <span className="text-primary">Detalhamento Automotivo</span>
         </h1>
-        <p className="text-muted-foreground text-base md:text-base lg:text-lg font-medium leading-relaxed max-w-2xl mx-auto">
-          Cuidamos de cada detalhe de seu veículo. Proteção, beleza e valorização em cada serviço.
+        <p className="text-white/75 text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mx-auto">
+          Cuidamos de cada detalhe do seu veículo. Proteção, beleza e valorização em cada serviço.
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 mt-6 w-full sm:w-auto">
+        <div className="flex flex-col sm:flex-row gap-3.5 mt-4 w-full sm:w-auto">
           <Button
-            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-3 rounded-full font-medium text-base shadow-lg ring-1 ring-white/10 w-full sm:w-auto"
+            className="bg-primary text-primary-foreground hover:bg-primary/90 px-8 py-6 h-auto rounded-xl font-semibold text-base shadow-[0_0_32px_rgba(255,26,26,0.35)] hover:shadow-[0_0_44px_rgba(255,26,26,0.5)] hover:-translate-y-0.5 transition-all w-full sm:w-auto"
             onClick={() =>
               window.open(
                 "https://wa.me/5541998760734?text=Olá! Gostaria de agendar um serviço de estética automotiva na Shibata Premium Detail.",
@@ -55,7 +58,10 @@ export function HeroSection() {
             Agendar Serviço
           </Button>
           <Link href="/curso" className="w-full sm:w-auto">
-            <Button variant="outline" className="px-8 py-3 font-medium text-base w-full sm:w-auto bg-transparent">
+            <Button
+              variant="outline"
+              className="px-8 py-6 h-auto rounded-xl font-semibold text-base w-full sm:w-auto bg-black/40 backdrop-blur-md border-white/20 text-white hover:bg-white hover:text-black transition-all"
+            >
               Conhecer Cursos
             </Button>
           </Link>
@@ -63,7 +69,7 @@ export function HeroSection() {
       </div>
 
       {/* Overlay gradiente para transição suave */}
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-b from-transparent to-[#141414] pointer-events-none z-10"></div>
+      <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-b from-transparent to-[#09090b] pointer-events-none z-10"></div>
     </section>
   )
 }

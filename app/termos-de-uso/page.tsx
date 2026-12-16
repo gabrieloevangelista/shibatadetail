@@ -4,22 +4,27 @@ import { AnimatedSection } from "@/components/animated-section"
 
 export default function TermosDeUsoPage() {
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-transparent relative overflow-hidden">
       <Header />
 
-      <main className="pt-24 pb-16" role="main">
-        <div className="max-w-4xl mx-auto px-6">
-          <AnimatedSection delay={0.1}>
-            <section className="text-center mb-16" aria-labelledby="main-heading">
-              <h1 id="main-heading" className="text-4xl md:text-5xl font-bold text-white mb-6 pt-8">Termos de Uso</h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Condições gerais de uso dos serviços da Shibata Premium Detail
+      <main className="pt-28 md:pt-32 pb-16" role="main">
+        <div className="max-w-4xl mx-auto px-5 sm:px-6">
+          <AnimatedSection delay={0.05}>
+            <section className="text-center mb-12" aria-labelledby="main-heading">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary block mb-3">
+                Documentos Legais
+              </span>
+              <h1 id="main-heading" className="text-4xl sm:text-5xl font-bold tracking-tight text-white mb-5">
+                Termos de Uso
+              </h1>
+              <p className="text-base sm:text-lg text-white/65 max-w-2xl mx-auto">
+                Condições gerais de uso dos serviços da Shibata Premium Detail.
               </p>
             </section>
           </AnimatedSection>
 
-          <AnimatedSection delay={0.2}>
-            <section className="bg-card/50 backdrop-blur-sm rounded-2xl p-8 mb-8" aria-labelledby="acceptance-heading">
+          <AnimatedSection delay={0.1}>
+            <section className="rounded-3xl border border-white/[0.08] bg-white/[0.025] backdrop-blur-md p-7 sm:p-10 mb-8" aria-labelledby="acceptance-heading">
               <article className="prose prose-invert max-w-none">
                 <h2 id="acceptance-heading" className="text-2xl font-bold text-white mb-6">1. Aceitação dos Termos</h2>
                 <p className="text-muted-foreground mb-4">

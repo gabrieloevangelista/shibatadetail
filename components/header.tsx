@@ -60,8 +60,10 @@ export const Header = memo(function Header() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 w-full py-4 px-6 transition-all duration-300 ${
-        isScrolled ? "bg-black/30 backdrop-blur-md shadow-sm" : "bg-black/20 backdrop-blur-sm"
+      className={`fixed top-0 left-0 right-0 z-50 w-full px-6 transition-all duration-300 ${
+        isScrolled
+          ? "py-3 bg-black/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+          : "py-4 bg-black/30 backdrop-blur-md border-b border-white/[0.04]"
       }`}
       role="banner"
     >
@@ -69,32 +71,34 @@ export const Header = memo(function Header() {
         <div className="flex items-center">
           <Link
             href="/pagina-inicial"
-            className="hover:opacity-80 focus:opacity-80 transition-opacity rounded"
+            className="hover:opacity-85 focus:opacity-85 transition-opacity rounded"
           >
-            <ShibataLogo className="h-[70px] w-auto" />
+            <ShibataLogo className="h-[58px] md:h-[64px] w-auto transition-all duration-300" />
           </Link>
         </div>
         <nav className="hidden md:flex items-center gap-2" role="navigation" aria-label="Navegação principal">
-          {navItems.map((item) => {
-            const isActive = pathname === item.href
-            return (
-              <Link
-                key={item.name}
-                href={item.href}
-                prefetch={true}
-                onClick={(e) => handleScroll(e, item.href)}
-                className={`px-4 py-2 rounded-full font-medium transition-colors outline-none ${
-                  isActive 
-                    ? "text-primary bg-primary/10" 
-                    : "text-white hover:text-primary"
-                }`}
-              >
-                {item.name}
-              </Link>
-            )
-          })}
+          <div className="flex items-center gap-1 mr-3">
+            {navItems.map((item) => {
+              const isActive = pathname === item.href
+              return (
+                <Link
+                  key={item.name}
+                  href={item.href}
+                  prefetch={true}
+                  onClick={(e) => handleScroll(e, item.href)}
+                  className={`px-3.5 py-2 rounded-lg text-sm font-medium transition-colors duration-200 outline-none ${
+                    isActive
+                      ? "text-primary"
+                      : "text-white/75 hover:text-white"
+                  }`}
+                >
+                  {item.name}
+                </Link>
+              )
+            })}
+          </div>
           <Button
-            className="bg-primary text-white hover:bg-primary/90 focus:bg-primary/90 px-6 py-2 font-medium shadow-sm focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+            className="bg-primary text-white hover:bg-primary/90 focus:bg-primary/90 px-6 py-2.5 rounded-xl text-sm font-semibold shadow-[0_0_24px_rgba(255,26,26,0.28)] hover:shadow-[0_0_32px_rgba(255,26,26,0.45)] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
             onClick={handleWhatsAppClick}
             onKeyDown={handleWhatsAppKeyDown}
           >

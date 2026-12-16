@@ -50,7 +50,7 @@ export function MobileTabbar() {
       role="navigation"
       aria-label="Navegação principal móvel"
     >
-      <div className="bg-background/80 backdrop-blur-lg px-4 py-2">
+      <div className="bg-black/85 backdrop-blur-xl border-t border-white/[0.08] px-3 py-2 shadow-[0_-8px_30px_rgba(0,0,0,0.5)]">
         <div className="flex items-center justify-around max-w-sm mx-auto">
           {tabItems.map((item) => {
             const Icon = item.icon
@@ -60,13 +60,13 @@ export function MobileTabbar() {
                 key={item.name}
                 href={item.href}
                 onClick={(e) => handleScroll(e, item.href)}
-                className={`flex flex-col items-center gap-1 py-2 px-3 rounded-lg hover:bg-primary/10 focus:bg-primary/10 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background transition-colors ${
-                  isActive ? "text-primary" : ""
+                className={`flex flex-col items-center gap-1 py-1.5 px-3 rounded-xl transition-all ${
+                  isActive ? "text-primary bg-primary/10" : "hover:bg-white/[0.06]"
                 }`}
                 aria-current={isActive ? "page" : undefined}
               >
-                <Icon className={`h-5 w-5 ${isActive ? "text-primary" : "text-muted-foreground"}`} aria-hidden="true" />
-                <span className={`text-xs font-medium ${isActive ? "text-primary" : "text-muted-foreground"}`}>
+                <Icon className={`h-5 w-5 ${isActive ? "text-primary" : "text-white/60"}`} aria-hidden="true" />
+                <span className={`text-[11px] font-medium ${isActive ? "text-primary" : "text-white/60"}`}>
                   {item.name}
                 </span>
               </Link>

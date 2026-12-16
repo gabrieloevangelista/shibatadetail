@@ -113,7 +113,9 @@ export function GraduatesCarousel() {
 
   return (
     <>
-      <div className="w-full overflow-hidden">
+      <div className="relative w-full overflow-hidden">
+        <div className="pointer-events-none absolute inset-y-0 left-0 w-10 bg-gradient-to-r from-[#0b0b0e] to-transparent z-10" />
+        <div className="pointer-events-none absolute inset-y-0 right-0 w-10 bg-gradient-to-l from-[#0b0b0e] to-transparent z-10" />
         <div
           ref={scrollRef}
           className="flex gap-4 overflow-x-auto scrollbar-hide"
@@ -126,8 +128,8 @@ export function GraduatesCarousel() {
               key={index}
               type="button"
               onClick={() => openLightbox(index)}
-              className="flex-shrink-0 relative rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-primary group"
-              style={{ width: "280px", height: "373px" }}
+              className="flex-shrink-0 relative rounded-2xl overflow-hidden border border-white/10 shadow-lg hover:border-primary/40 hover:shadow-2xl transition-all duration-300 cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-primary group"
+              style={{ width: "260px", height: "346px" }}
               aria-label={`Abrir imagem: ${image.alt}`}
             >
               <Image
@@ -135,7 +137,7 @@ export function GraduatesCarousel() {
                 alt={image.alt}
                 fill
                 className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="280px"
+                sizes="260px"
                 unoptimized
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />

@@ -7,6 +7,7 @@ import { AnimatedSection } from "@/components/animated-section"
 import { Button } from "@/components/ui/button"
 import Link from "next/link"
 import Image from "next/image"
+import { ArrowRight, ChevronLeft, ChevronRight, X } from "lucide-react"
 
 const galleryItems = [
   {
@@ -308,16 +309,21 @@ export default function GaleriaPage() {
   }, [selectedImage, currentImageIndex])
 
   return (
-    <div className="min-h-screen bg-background relative overflow-hidden">
+    <div className="min-h-screen bg-transparent relative overflow-hidden">
       <Header />
 
-      <main className="pt-24 pb-16">
-        <div className="max-w-7xl mx-auto px-6">
-          <AnimatedSection delay={0.1}>
-            <div className="text-center mb-16">
-              <h1 className="text-4xl md:text-6xl font-bold text-white mb-6 pt-8">Galeria de Trabalhos</h1>
-              <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
-                Confira alguns dos nossos trabalhos realizados com excelência e dedicação
+      <main className="pt-28 md:pt-32 pb-16">
+        <div className="max-w-7xl mx-auto px-5 sm:px-6">
+          <AnimatedSection delay={0.05}>
+            <div className="text-center mb-12 md:mb-16">
+              <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary block mb-3">
+                Portfólio
+              </span>
+              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-5">
+                Galeria de Trabalhos
+              </h1>
+              <p className="text-base sm:text-lg text-white/65 max-w-2xl mx-auto leading-relaxed">
+                Confira alguns dos nossos trabalhos realizados com excelência e dedicação.
               </p>
             </div>
           </AnimatedSection>
@@ -326,21 +332,21 @@ export default function GaleriaPage() {
             {galleryItems.map((item, index) => {
               const isLoaded = loadedImages.has(item.id)
               return (
-                <AnimatedSection key={item.id} delay={0.1 + index * 0.05}>
-                  <div 
-                    className="relative aspect-square cursor-pointer group overflow-hidden rounded-lg"
+                <AnimatedSection key={item.id} delay={Math.min(0.05 + index * 0.02, 0.4)}>
+                  <div
+                    className="relative aspect-square cursor-pointer group overflow-hidden rounded-xl border border-white/[0.08] hover:border-primary/40 transition-all duration-300"
                     onClick={() => openSlideshow(item.id)}
                   >
                     {!isLoaded && (
-                      <div className="absolute inset-0 bg-gray-800 animate-pulse rounded-lg" />
+                      <div className="absolute inset-0 bg-white/[0.04] animate-pulse rounded-xl" />
                     )}
                     <Image
                       src={item.image || "/placeholder.svg"}
                       alt={`Trabalho realizado pela Shibata Premium Detail`}
                       width={400}
                       height={400}
-                      className={`w-full h-full object-cover transition-all duration-300 ${
-                        isLoaded ? 'opacity-100 group-hover:scale-110' : 'opacity-0'
+                      className={`w-full h-full object-cover transition-all duration-500 ${
+                        isLoaded ? "opacity-100 group-hover:scale-105" : "opacity-0"
                       }`}
                       onLoad={() => handleImageLoad(item.id)}
                       loading="lazy"
@@ -354,45 +360,50 @@ export default function GaleriaPage() {
       </main>
 
       {/* Stats Section */}
-      <AnimatedSection delay={0.3}>
-        <div className="bg-card/50 backdrop-blur-sm rounded-2xl p-8 mb-16 max-w-6xl mx-auto">
-          <h2 className="text-3xl font-bold text-white mb-8 text-center">Nossos Números</h2>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">2000+</div>
-              <div className="text-muted-foreground">Veículos Atendidos</div>
+      <AnimatedSection delay={0.2}>
+        <div className="px-5 sm:px-6 mb-16">
+          <div className="rounded-3xl border border-white/[0.08] bg-white/[0.025] backdrop-blur-md p-8 sm:p-10 max-w-5xl mx-auto text-center">
+            <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary block mb-2">
+              Experiência Comprovada
+            </span>
+            <h2 className="text-3xl font-bold tracking-tight text-white mb-8">Nossos Números</h2>
+            <div className="grid sm:grid-cols-3 gap-5">
+              <div className="p-5 rounded-2xl bg-black/35 border border-white/[0.07]">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums mb-1">2.000+</div>
+                <div className="text-xs uppercase tracking-wider text-white/55">Veículos Atendidos</div>
+              </div>
+              <div className="p-5 rounded-2xl bg-black/35 border border-white/[0.07]">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums mb-1">20+</div>
+                <div className="text-xs uppercase tracking-wider text-white/55">Anos de Experiência</div>
+              </div>
+              <div className="p-5 rounded-2xl bg-black/35 border border-white/[0.07]">
+                <div className="text-3xl sm:text-4xl font-extrabold text-white tabular-nums mb-1">2.000+</div>
+                <div className="text-xs uppercase tracking-wider text-white/55">Alunos Formados</div>
+              </div>
             </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">20+</div>
-              <div className="text-muted-foreground">Anos de Experiência</div>
-            </div>
-            <div className="text-center">
-              <div className="text-4xl font-bold text-primary mb-2">2000+</div>
-              <div className="text-muted-foreground">Alunos Formados</div>
+            <div className="text-center mt-8">
+              <Link href="https://wa.me/5541998760734" target="_blank" rel="noopener noreferrer">
+                <Button className="group bg-primary text-white hover:bg-primary/90 px-9 py-6 h-auto text-base font-semibold rounded-xl shadow-[0_0_32px_rgba(255,26,26,0.3)]">
+                  <span>Agendar Serviço</span>
+                  <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
+                </Button>
+              </Link>
             </div>
           </div>
-           <div className="text-center mt-8">
-             <Link href="https://wa.me/5541998760734" target="_blank" rel="noopener noreferrer">
-               <Button className="bg-primary text-white hover:bg-primary/90 px-8 py-3 text-lg">
-                 Agendar Serviço
-               </Button>
-             </Link>
-           </div>
-         </div>
-       </AnimatedSection>
+        </div>
+      </AnimatedSection>
 
         {/* Slideshow Modal */}
         {selectedImage && (
-          <div className="fixed inset-0 bg-black/95 z-50 flex items-center justify-center p-4">
+          <div className="fixed inset-0 bg-black/95 backdrop-blur-md z-50 flex items-center justify-center p-4">
             <div className="relative w-full h-full max-w-6xl max-h-[90vh] flex flex-col">
               {/* Close Button */}
               <button
                 onClick={closeSlideshow}
-                className="absolute top-4 right-4 z-10 text-white hover:text-primary transition-colors bg-black/50 rounded-full p-2"
+                aria-label="Fechar"
+                className="absolute top-4 right-4 z-10 text-white hover:text-primary transition-colors bg-white/10 border border-white/15 rounded-xl p-2.5"
               >
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
+                <X className="w-5 h-5" strokeWidth={1.5} />
               </button>
 
               {/* Main Image Container */}
@@ -400,11 +411,10 @@ export default function GaleriaPage() {
                 {/* Previous Button */}
                 <button
                   onClick={prevImage}
-                  className="absolute left-4 z-10 text-white hover:text-primary transition-colors bg-black/50 rounded-full p-3"
+                  aria-label="Anterior"
+                  className="absolute left-4 z-10 text-white hover:text-primary transition-colors bg-white/10 border border-white/15 rounded-xl p-3"
                 >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                  </svg>
+                  <ChevronLeft className="w-5 h-5" strokeWidth={1.5} />
                 </button>
 
                 {/* Image */}
@@ -414,7 +424,7 @@ export default function GaleriaPage() {
                     alt={`Trabalho ${currentImageIndex + 1} da galeria Shibata Premium Detail`}
                     width={1200}
                     height={800}
-                    className="w-full h-full object-contain rounded-lg"
+                    className="w-full h-full object-contain rounded-xl"
                     loading="lazy"
                   />
                 </div>
@@ -422,38 +432,22 @@ export default function GaleriaPage() {
                 {/* Next Button */}
                 <button
                   onClick={nextImage}
-                  className="absolute right-4 z-10 text-white hover:text-primary transition-colors bg-black/50 rounded-full p-3"
+                  aria-label="Próxima"
+                  className="absolute right-4 z-10 text-white hover:text-primary transition-colors bg-white/10 border border-white/15 rounded-xl p-3"
                 >
-                  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
+                  <ChevronRight className="w-5 h-5" strokeWidth={1.5} />
                 </button>
               </div>
 
-              {/* Bullets Navigation */}
-              <div className="flex justify-center items-center space-x-2 py-6">
-                {galleryItems.map((_, index) => (
-                  <button
-                    key={index}
-                    onClick={() => goToImage(index)}
-                    className={`w-3 h-3 rounded-full transition-all duration-200 ${
-                      index === currentImageIndex
-                        ? "bg-primary scale-125"
-                        : "bg-white/50 hover:bg-white/75"
-                    }`}
-                  />
-                ))}
-              </div>
-
               {/* Image Counter */}
-              <div className="absolute top-4 left-4 text-white bg-black/50 rounded-full px-3 py-1 text-sm">
+              <div className="absolute top-4 left-4 text-white/90 bg-white/10 border border-white/15 rounded-xl px-3.5 py-1.5 text-xs font-mono">
                 {currentImageIndex + 1} / {galleryItems.length}
               </div>
             </div>
           </div>
         )}
 
-        <AnimatedSection className="relative z-10 max-w-[1320px] mx-auto mt-8 md:mt-16" delay={0.2}>
+        <AnimatedSection className="relative z-10 max-w-[1320px] mx-auto mt-8 md:mt-12" delay={0.1}>
           <FooterSection />
         </AnimatedSection>
       </div>
