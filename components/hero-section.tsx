@@ -1,4 +1,4 @@
-﻿"use client"
+"use client"
 
 import { useRef } from "react"
 import { Button } from "@/components/ui/button"
@@ -95,8 +95,14 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Overlay gradiente para transição suave */}
-      <div className="absolute bottom-0 left-0 right-0 h-36 bg-gradient-to-b from-transparent to-[#09090b] pointer-events-none z-10" />
+      {/* Overlay gradiente suave multi-stop para transição contínua sem corte */}
+      <div
+        className="absolute inset-x-0 bottom-0 h-56 md:h-64 pointer-events-none z-10"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgba(9, 9, 11, 0) 0%, rgba(9, 9, 11, 0.35) 38%, rgba(9, 9, 11, 0.8) 72%, #09090b 100%)",
+        }}
+      />
     </section>
   )
 }

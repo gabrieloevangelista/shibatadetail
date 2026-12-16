@@ -11,7 +11,7 @@ import { AnimatedSection } from "@/components/animated-section"
 
 export default function PaginaInicial() {
   return (
-    <div className="min-h-screen bg-transparent relative overflow-hidden pb-0">
+    <div className="min-h-screen bg-[#09090b] relative overflow-hidden pb-0">
       <div className="relative z-10">
         <header role="banner">
           <HeroSection />
@@ -19,9 +19,7 @@ export default function PaginaInicial() {
         <main id="main-content" role="main" className="max-w-[1320px] mx-auto relative">
           {/* Dashboard Preview Wrapper */}
         </main>
-        {/* Gradiente suave entre hero e seção de marcas */}
-        <div className="w-full h-16 bg-gradient-to-b from-transparent to-[#09090b] pointer-events-none relative z-10"></div>
-        <AnimatedSection className="relative z-10 max-w-[1320px] mx-auto px-6" delay={0.1}>
+        <AnimatedSection className="relative z-10 max-w-[1320px] mx-auto px-6 pt-4" delay={0.1}>
           <SocialProof />
         </AnimatedSection>
         <AnimatedSection className="relative z-10 max-w-[1320px] mx-auto mt-8" delay={0.15}>
