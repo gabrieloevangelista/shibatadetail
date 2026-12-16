@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button"
 import { openWhatsAppWithTracking } from "@/lib/whatsapp-tracking"
 import { GraduatesCarousel } from "@/components/graduates-carousel"
 import { CustomVideoPlayer } from "@/components/custom-video-player"
+import { CourseTestimonials } from "@/components/course-testimonials"
 import {
   ArrowRight,
   BadgeCheck,
@@ -323,6 +324,11 @@ export default function CursoPage() {
                 </div>
                 <GraduatesCarousel />
               </div>
+            </AnimatedSection>
+
+            {/* Course Testimonials (Google Profile + Alunos) */}
+            <AnimatedSection delay={0.3}>
+              <CourseTestimonials />
             </AnimatedSection>
 
             {/* Final CTA Section (Investimento & Bônus) */}
