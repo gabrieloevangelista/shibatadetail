@@ -35,14 +35,11 @@ export function HeroSection() {
       </div>
 
       <div className="flex-1 flex flex-col items-center relative z-10 max-w-lg md:max-w-[820px] lg:max-w-[940px] px-4 pt-24 justify-center my-0 mx-0 gap-5 md:pt-12">
-        <span className="text-xs font-semibold uppercase tracking-[0.22em] text-primary">
-          Estética Automotiva em Curitiba
-        </span>
         <h1 className="text-white text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-[1.08] py-0 my-0">
           Excelência em <span className="text-primary">Detalhamento Automotivo</span>
         </h1>
         <p className="text-white/75 text-base sm:text-lg lg:text-xl font-normal leading-relaxed max-w-2xl mx-auto">
-          Cuidamos de cada detalhe do seu veículo. Proteção, beleza e valorização em cada serviço.
+          Cuidamos de cada detalhe de seu veículo. Proteção, beleza e valorização em cada serviço.
         </p>
 
         <div className="flex flex-col sm:flex-row gap-3.5 mt-4 w-full sm:w-auto">

@@ -35,31 +35,31 @@ export function BentoSection() {
   const cards = [
     {
       title: "Lavagem Completa Premium",
-      description: "Lavagem externa técnica com produtos de alta qualidade e proteção do verniz.",
+      description: "Lavagem externa com produtos de alta qualidade.",
       Icon: Droplets,
       href: "/servicos/lavagem-premium",
     },
     {
       title: "Detalhamento Interno",
-      description: "Higienização completa de estofados, painéis, couros e acabamentos.",
+      description: "Higienização completa de estofados, painéis e acabamentos.",
       Icon: Sparkles,
       href: "/servicos/detalhamento-interno",
     },
     {
       title: "Polimento e Correção",
-      description: "Remoção de riscos, hologramas e restauração do brilho original.",
+      description: "Remoção de riscos e restauração do brilho original.",
       Icon: Layers,
       href: "/servicos/polimento",
     },
     {
-      title: "Vitrificação Cerâmica",
-      description: "Proteção cerâmica de alta durabilidade para pintura, plásticos e vidros.",
+      title: "Vitrificação",
+      description: "Proteção cerâmica de alta durabilidade para pintura e vidros.",
       Icon: Shield,
       href: "/servicos/vitrificacao",
     },
     {
       title: "Aplicação de PPF",
-      description: "Paint Protection Film para máxima proteção contra impactos e riscos.",
+      description: "Paint Protection Film para máxima proteção da pintura.",
       Icon: Car,
       href: "/servicos/ppf",
     },
@@ -69,9 +69,6 @@ export function BentoSection() {
     <section className="w-full px-5 sm:px-6 flex flex-col justify-center items-center overflow-visible bg-transparent">
       <div className="w-full py-8 md:py-14 relative flex flex-col justify-start items-start gap-8">
         <div className="self-stretch flex flex-col justify-center items-center gap-3 z-10 text-center">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            Especialidades
-          </span>
           <h2 className="w-full max-w-[760px] text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">
             Nossos Serviços Premium
           </h2>

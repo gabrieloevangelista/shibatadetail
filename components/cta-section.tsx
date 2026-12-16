@@ -10,9 +10,6 @@ export function CTASection() {
         <div className="pointer-events-none absolute -top-28 left-1/2 -translate-x-1/2 w-80 h-56 rounded-full bg-primary/15 blur-[90px]" />
 
         <div className="relative z-10 flex flex-col items-center gap-4">
-          <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-            Agendamento Direto
-          </span>
           <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">
             Seu Veículo Impecável
           </h2>

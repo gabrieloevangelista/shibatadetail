@@ -110,14 +110,11 @@ export function FAQSection() {
   return (
     <section className="w-full py-12 md:py-20 px-5 sm:px-6 relative flex flex-col justify-center items-center">
       <div className="self-stretch mb-10 flex flex-col justify-center items-center gap-3 text-center relative z-10">
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-          Dúvidas Comuns
-        </span>
         <h2 className="w-full max-w-[520px] text-white text-3xl sm:text-4xl font-bold tracking-tight">
           Perguntas Frequentes
         </h2>
         <p className="text-white/65 text-sm sm:text-base max-w-xl">
-          Tudo que você precisa saber sobre nossos serviços de estética automotiva premium.
+          Tudo que você precisa saber sobre nossos serviços de estética automotiva premium
         </p>
       </div>
       <div className="w-full max-w-2xl flex flex-col justify-start items-start gap-3.5 relative z-10">

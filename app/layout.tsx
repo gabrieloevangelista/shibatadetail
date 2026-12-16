@@ -6,6 +6,7 @@ import "./globals.css"
 import { WhatsAppFloat } from "@/components/whatsapp-float"
 import { MobileTabbar } from "@/components/mobile-tabbar"
 import { SkipNavigation } from "@/components/skip-navigation"
+import { SmoothScrollProvider } from "@/components/smooth-scroll-provider"
 import { Analytics } from "@vercel/analytics/next"
 
 export const metadata: Metadata = {
@@ -139,7 +140,7 @@ html {
         </noscript>
         {/* End Google Tag Manager (noscript) */}
         <SkipNavigation />
-        {children}
+        <SmoothScrollProvider>{children}</SmoothScrollProvider>
         <WhatsAppFloat />
         <MobileTabbar />
         <Analytics />

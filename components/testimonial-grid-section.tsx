@@ -72,14 +72,12 @@ export function TestimonialGridSection() {
   return (
     <section className="w-full px-5 sm:px-6 overflow-hidden flex flex-col justify-start py-10 md:py-16">
       <div className="self-stretch mb-10 md:mb-12 flex flex-col justify-center items-center gap-3 text-center">
-        <span className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
-          Avaliações Reais
-        </span>
         <h2 className="text-white text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight leading-tight">
-          Clientes e Alunos Satisfeitos
+          Clientes Satisfeitos
         </h2>
         <p className="text-white/65 text-sm sm:text-base max-w-xl leading-relaxed">
-          Veja o que dizem os proprietários e profissionais que confiam no trabalho e na metodologia da Shibata Premium Detail.
+          Veja como nossos clientes mantêm seus veículos impecáveis, protegidos e com aparência de novo usando nossos
+          serviços premium
         </p>
       </div>
 
