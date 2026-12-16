@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useState, useEffect } from "react"
 import { Header } from "@/components/header"
@@ -383,7 +383,7 @@ export default function GaleriaPage() {
             </div>
             <div className="text-center mt-8">
               <Link href="https://wa.me/5541998760734" target="_blank" rel="noopener noreferrer">
-                <Button className="group bg-primary text-white hover:bg-primary/90 px-9 py-6 h-auto text-base font-semibold rounded-xl shadow-[0_0_32px_rgba(255,26,26,0.3)]">
+                <Button className="group bg-primary text-white hover:bg-primary/90 px-9 py-6 h-auto text-base font-semibold rounded-xl">
                   <span>Agendar Serviço</span>
                   <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
                 </Button>

@@ -122,11 +122,8 @@ export default function CursoPage() {
           {/* Hero Section & Video */}
           <AnimatedSection delay={0.05}>
             <div className="text-center mb-12 md:mb-16">
-              <h1 className="text-4xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white mb-5 leading-[1.08] pt-4">
-                Curso Profissional de{" "}
-                <span className="bg-gradient-to-r from-white via-white to-white/70 bg-clip-text text-transparent">
-                  Detalhamento
-                </span>
+              <h1 className="text-3xl sm:text-4xl md:text-[44px] font-bold tracking-tight text-white mb-5 leading-[1.12] pt-4">
+                Curso Profissional de Detalhamento
               </h1>
 
               <p className="text-base sm:text-lg md:text-xl text-white/70 max-w-2xl mx-auto leading-relaxed">
@@ -138,9 +135,11 @@ export default function CursoPage() {
               <div className="mt-10 md:mt-12 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-12 w-full max-w-6xl mx-auto">
                 {/* Video Column */}
                 <div className="w-full max-w-[320px] sm:max-w-[340px] md:max-w-[360px] flex-shrink-0 mx-auto lg:mx-0">
-                  <div className="p-1.5 rounded-[22px] bg-gradient-to-b from-white/[0.14] via-white/[0.04] to-transparent shadow-[0_24px_70px_rgba(0,0,0,0.65)]">
+                  <div className="p-1.5 rounded-[22px] bg-gradient-to-b from-white/[0.14] via-white/[0.04] to-transparent">
                     <CustomVideoPlayer
                       src="/apresentacao%20shibata.mp4"
+                      previewSrc="/apresentacao-shibata-preview.mp4"
+                      poster="/apresentacao-shibata-thumb.jpg"
                       autoPlayPreview={true}
                     />
                   </div>
@@ -172,7 +171,7 @@ export default function CursoPage() {
             <AnimatedSection delay={0.1}>
               <div className="flex flex-col items-center gap-3">
                 <Button
-                  className="group bg-primary text-primary-foreground hover:bg-primary/90 px-9 py-6 h-auto text-lg font-semibold rounded-xl w-full sm:w-auto shadow-[0_0_40px_rgba(255,26,26,0.35)] hover:shadow-[0_0_52px_rgba(255,26,26,0.5)] hover:-translate-y-0.5 transition-all duration-300"
+                  className="group bg-primary text-primary-foreground hover:bg-primary/90 px-9 py-6 h-auto text-lg font-semibold rounded-xl w-full sm:w-auto hover:-translate-y-0.5 transition-all duration-300"
                   onClick={() =>
                     openWhatsAppWithTracking(
                       "5541998760734",
@@ -328,7 +327,7 @@ export default function CursoPage() {
 
             {/* Final CTA Section (Investimento & Bônus) */}
             <AnimatedSection delay={0.35}>
-              <div className="rounded-3xl border border-white/[0.1] bg-[#101014]/90 backdrop-blur-xl p-6 sm:p-10 md:p-12 max-w-4xl mx-auto text-center shadow-[0_24px_80px_rgba(0,0,0,0.65)] relative overflow-hidden">
+              <div className="rounded-3xl border border-white/[0.1] bg-[#101014]/90 backdrop-blur-xl p-6 sm:p-10 md:p-12 max-w-4xl mx-auto text-center relative overflow-hidden">
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-primary/60 to-transparent" />
                 <div className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-96 h-64 rounded-full bg-primary/15 blur-[90px]" />
 
@@ -348,7 +347,7 @@ export default function CursoPage() {
                 {/* Pricing Hierarchy: Parcelamento em 1º plano, À vista em 2º plano */}
                 <div className="grid md:grid-cols-12 gap-5 mb-8 relative z-10 text-left items-stretch">
                   {/* Parcelamento no Cartão — Destaque Principal */}
-                  <div className="md:col-span-7 rounded-2xl border border-primary/60 bg-gradient-to-b from-primary/[0.12] via-black/70 to-black/80 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden shadow-[0_0_40px_rgba(255,26,26,0.14)]">
+                  <div className="md:col-span-7 rounded-2xl border border-primary/60 bg-gradient-to-b from-primary/[0.12] via-black/70 to-black/80 p-6 sm:p-8 flex flex-col justify-between relative overflow-hidden">
                     <div className="pointer-events-none absolute -top-16 -right-16 w-48 h-48 rounded-full bg-primary/20 blur-3xl" />
 
                     <div className="relative z-10">
@@ -440,7 +439,7 @@ export default function CursoPage() {
                 {/* CTA */}
                 <div className="flex justify-center relative z-10">
                   <Button
-                    className="group bg-primary text-primary-foreground hover:bg-primary/90 px-10 py-6 h-auto text-base sm:text-lg font-semibold rounded-xl shadow-[0_0_32px_rgba(255,26,26,0.35)] hover:shadow-[0_0_44px_rgba(255,26,26,0.5)] hover:-translate-y-0.5 transition-all w-full sm:w-auto"
+                    className="group bg-primary text-primary-foreground hover:bg-primary/90 px-10 py-6 h-auto text-base sm:text-lg font-semibold rounded-xl hover:-translate-y-0.5 transition-all w-full sm:w-auto"
                     onClick={() =>
                       openWhatsAppWithTracking(
                         "5541998760734",

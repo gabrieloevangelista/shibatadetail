@@ -1,4 +1,4 @@
-import { Header } from "@/components/header"
+﻿import { Header } from "@/components/header"
 import { FooterSection } from "@/components/footer-section"
 import { AnimatedSection } from "@/components/animated-section"
 import { BadgeCheck, BookMarked, Heart, MapPin } from "lucide-react"
@@ -48,7 +48,7 @@ export default function SobrePage() {
               className="grid md:grid-cols-2 gap-10 lg:gap-12 items-center"
               aria-labelledby="history-heading"
             >
-              <div className="overflow-hidden rounded-2xl border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+              <div className="overflow-hidden rounded-2xl border border-white/[0.1]">
                 <Image
                   src="/iloveimg-resized/ -06.jpg"
                   alt="Workshop Shibata Premium Detail"

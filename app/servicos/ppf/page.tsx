@@ -1,4 +1,4 @@
-import { Header } from "@/components/header"
+﻿import { Header } from "@/components/header"
 import { FooterSection } from "@/components/footer-section"
 import { AnimatedSection } from "@/components/animated-section"
 import { Button } from "@/components/ui/button"
@@ -79,13 +79,13 @@ export default function PPFPage() {
                   original do seu veículo contra todos os tipos de danos.
                 </p>
                 <Link href="https://wa.me/5541998760734" target="_blank" rel="noopener noreferrer">
-                  <Button className="group bg-primary text-white hover:bg-primary/90 px-8 py-6 h-auto rounded-xl text-base font-semibold shadow-[0_0_28px_rgba(255,26,26,0.3)] w-full sm:w-auto">
+                  <Button className="group bg-primary text-white hover:bg-primary/90 px-8 py-6 h-auto rounded-xl text-base font-semibold w-full sm:w-auto">
                     <span>Agendar Serviço</span>
                     <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
                   </Button>
                 </Link>
               </div>
-              <div className="overflow-hidden rounded-2xl border border-white/[0.1] shadow-[0_24px_60px_rgba(0,0,0,0.55)]">
+              <div className="overflow-hidden rounded-2xl border border-white/[0.1]">
                 <Image
                   src="/iloveimg-resized/ -17.jpg"
                   alt="Aplicação de PPF"
@@ -249,7 +249,7 @@ export default function PPFPage() {
                 *O valor varia conforme o modelo do veículo e complexidade da aplicação. Inclui garantia de 10 anos.
               </p>
               <Link href="https://wa.me/5541998760734" target="_blank" rel="noopener noreferrer">
-                <Button className="group bg-primary text-white hover:bg-primary/90 px-9 py-6 h-auto rounded-xl text-base font-semibold shadow-[0_0_28px_rgba(255,26,26,0.3)] w-full sm:w-auto">
+                <Button className="group bg-primary text-white hover:bg-primary/90 px-9 py-6 h-auto rounded-xl text-base font-semibold w-full sm:w-auto">
                   <span>Agendar Serviço</span>
                   <ArrowRight className="w-4 h-4 ml-1 transition-transform duration-200 group-hover:translate-x-1" strokeWidth={1.75} />
                 </Button>

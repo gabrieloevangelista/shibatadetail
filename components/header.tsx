@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import type React from "react"
 import { useState, useEffect, useCallback, memo } from "react"
@@ -62,7 +62,7 @@ export const Header = memo(function Header() {
     <header
       className={`fixed top-0 left-0 right-0 z-50 w-full px-6 transition-all duration-300 ${
         isScrolled
-          ? "py-3 bg-black/80 backdrop-blur-xl border-b border-white/[0.08] shadow-[0_8px_30px_rgba(0,0,0,0.45)]"
+          ? "py-3 bg-black/80 backdrop-blur-xl border-b border-white/[0.08]"
           : "py-4 bg-black/30 backdrop-blur-md border-b border-white/[0.04]"
       }`}
       role="banner"
@@ -98,7 +98,7 @@ export const Header = memo(function Header() {
             })}
           </div>
           <Button
-            className="bg-primary text-white hover:bg-primary/90 focus:bg-primary/90 px-6 py-2.5 rounded-xl text-sm font-semibold shadow-[0_0_24px_rgba(255,26,26,0.28)] hover:shadow-[0_0_32px_rgba(255,26,26,0.45)] transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+            className="bg-primary text-white hover:bg-primary/90 focus:bg-primary/90 px-6 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
             onClick={handleWhatsAppClick}
             onKeyDown={handleWhatsAppKeyDown}
           >

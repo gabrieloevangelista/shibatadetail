@@ -13,6 +13,7 @@ import {
 
 interface CustomVideoPlayerProps {
   src: string
+  previewSrc?: string
   poster?: string
   className?: string
   autoPlayPreview?: boolean
@@ -20,6 +21,7 @@ interface CustomVideoPlayerProps {
 
 export function CustomVideoPlayer({
   src,
+  previewSrc,
   poster,
   className = "",
   autoPlayPreview = true,
@@ -42,6 +44,7 @@ export function CustomVideoPlayer({
   const [hoverTime, setHoverTime] = useState<number | null>(null)
   const [hoverPosition, setHoverPosition] = useState<number | null>(null)
   const [isScrubbing, setIsScrubbing] = useState(false)
+  const [isVideoReady, setIsVideoReady] = useState(false)
 
   // Autoplay preview muted on mount
   useEffect(() => {
@@ -109,12 +112,16 @@ export function CustomVideoPlayer({
     if (!video) return
 
     if (isPreview) {
+      setIsPreview(false)
+      setIsMuted(false)
+      if (previewSrc && video.getAttribute("src") !== src) {
+        video.src = src
+        video.load()
+      }
       video.currentTime = 0
       video.muted = false
       video.loop = false
       video.volume = volume || 1
-      setIsMuted(false)
-      setIsPreview(false)
       video.play().then(() => {
         setIsPlaying(true)
       }).catch(console.error)
@@ -127,7 +134,7 @@ export function CustomVideoPlayer({
       }
     }
     resetControlsTimeout()
-  }, [isPreview, volume, resetControlsTimeout])
+  }, [isPreview, previewSrc, src, volume, resetControlsTimeout])
 
   const handleVideoClick = () => {
     if (isPreview) {
@@ -162,6 +169,7 @@ export function CustomVideoPlayer({
     const video = videoRef.current
     if (!video) return
     setDuration(video.duration)
+    setIsVideoReady(true)
   }
 
   const handleEnded = () => {
@@ -343,42 +351,58 @@ export function CustomVideoPlayer({
       className={`relative group/player overflow-hidden bg-black outline-none ring-0 focus:outline-none focus-visible:outline-none select-none transition-all duration-300 ${
         isFullscreen
           ? "fixed inset-0 z-50 w-screen h-screen flex items-center justify-center rounded-none border-none"
-          : "w-full aspect-[9/16] max-h-[520px] mx-auto rounded-2xl shadow-[0_20px_50px_rgba(0,0,0,0.8)]"
+          : "w-full aspect-[9/16] max-h-[520px] mx-auto rounded-2xl"
       } ${className}`}
     >
-      {/* Video Element */}
+      {/* Instant Thumbnail Preview + Skeleton fallback while video loads */}
+      {!isVideoReady && (
+        <div className="absolute inset-0 z-10 bg-[#121216] overflow-hidden pointer-events-none">
+          {poster ? (
+            <img
+              src={poster}
+              alt="Prévia do vídeo de apresentação"
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent animate-shimmer" />
+          )}
+        </div>
+      )}
+
+      {/* Video Element (loads lightweight muted loop preview first, switches to full video on play) */}
       <video
         ref={videoRef}
-        src={src}
+        src={isPreview && previewSrc ? previewSrc : src}
         poster={poster}
-        className={`cursor-pointer block transition-all duration-300 ${
+        autoPlay={isPreview}
+        muted={isPreview || isMuted}
+        loop={isPreview}
+        className={`cursor-pointer block transition-opacity duration-500 ${
+          isVideoReady ? "opacity-100" : "opacity-0"
+        } ${
           isFullscreen
             ? "h-full w-auto max-h-screen object-contain mx-auto"
             : "w-full h-full object-cover"
         }`}
         playsInline
-        preload="auto"
+        preload={isPreview && previewSrc ? "auto" : "metadata"}
         onClick={handleVideoClick}
         onTimeUpdate={handleTimeUpdate}
         onLoadedMetadata={handleLoadedMetadata}
+        onCanPlay={() => setIsVideoReady(true)}
         onEnded={handleEnded}
       >
-        <source src={src} type="video/mp4" />
         Seu navegador não suporta a reprodução deste vídeo.
       </video>
 
-      {/* Center Minimal Play Button (Only on Hover when in Preview or Paused) */}
+      {/* Center Minimal Play Button (visible when previewing/paused so thumbnail is clearly playable) */}
       {(isPreview || !isPlaying) && (
         <div
           onClick={togglePlay}
-          className="absolute inset-0 flex items-center justify-center cursor-pointer bg-black/30 backdrop-blur-[1px] transition-opacity duration-300 z-10 opacity-0 group-hover/player:opacity-100"
+          className="absolute inset-0 flex items-center justify-center cursor-pointer bg-black/20 hover:bg-black/30 transition-all duration-300 z-10"
         >
           <div className="relative group/playbtn flex items-center justify-center">
-            {/* Subtle red glow */}
-            <div className="absolute -inset-3 rounded-full bg-primary/30 blur-lg group-hover/playbtn:bg-primary/50 transition-all duration-300"></div>
-
-            {/* Minimal Play circle */}
-            <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-full backdrop-blur-md bg-black/60 border border-white/20 shadow-2xl flex items-center justify-center group-hover/playbtn:scale-105 group-hover/playbtn:border-primary transition-all duration-300">
+            <div className="relative w-16 h-16 md:w-20 md:h-20 rounded-full backdrop-blur-md bg-black/55 border border-white/25 flex items-center justify-center group-hover/playbtn:scale-105 group-hover/playbtn:border-primary transition-all duration-300">
               <Play className="w-7 h-7 md:w-8 md:h-8 text-white fill-white ml-1 group-hover/playbtn:text-primary group-hover/playbtn:fill-primary transition-colors" />
             </div>
           </div>
@@ -403,7 +427,7 @@ export function CustomVideoPlayer({
         }`}
       >
         <div
-          className={`backdrop-blur-xl bg-black/80 border border-white/10 rounded-xl px-3 py-2 md:px-4 md:py-2.5 shadow-2xl flex flex-col gap-2 w-full ${
+          className={`backdrop-blur-xl bg-black/80 border border-white/10 rounded-xl px-3 py-2 md:px-4 md:py-2.5 flex flex-col gap-2 w-full ${
             isFullscreen ? "max-w-[420px]" : ""
           }`}
         >
@@ -422,7 +446,7 @@ export function CustomVideoPlayer({
             {hoverTime !== null && hoverPosition !== null && (
               <div
                 style={{ left: `${hoverPosition}%` }}
-                className="absolute -top-7 -translate-x-1/2 px-1.5 py-0.5 rounded bg-black/90 border border-white/20 text-[10px] font-mono text-white pointer-events-none whitespace-nowrap shadow-lg"
+                className="absolute -top-7 -translate-x-1/2 px-1.5 py-0.5 rounded bg-black/90 border border-white/20 text-[10px] font-mono text-white pointer-events-none whitespace-nowrap"
               >
                 {formatTime(hoverTime)}
               </div>
@@ -437,13 +461,13 @@ export function CustomVideoPlayer({
             {/* Played Progress Track */}
             <div
               style={{ width: `${progressPercent}%` }}
-              className="absolute left-0 top-0 bottom-0 bg-primary rounded-full pointer-events-none shadow-[0_0_8px_rgba(255,26,26,0.6)]"
+              className="absolute left-0 top-0 bottom-0 bg-primary rounded-full pointer-events-none"
             />
 
             {/* Scrubber Handle */}
             <div
               style={{ left: `${progressPercent}%` }}
-              className="absolute -translate-x-1/2 w-3 h-3 rounded-full bg-white shadow-md scale-0 group-hover/scrubber:scale-100 transition-transform duration-150 pointer-events-none"
+              className="absolute -translate-x-1/2 w-3 h-3 rounded-full bg-white scale-0 group-hover/scrubber:scale-100 transition-transform duration-150 pointer-events-none"
             />
           </div>
 

@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import type React from "react"
 
@@ -339,7 +339,7 @@ export function ContactForm() {
       <Button
         type="submit"
         disabled={isSubmitting}
-        className="w-full bg-primary text-primary-foreground hover:bg-primary/90 focus:bg-primary/90 py-6 h-auto rounded-xl text-base font-semibold shadow-[0_0_28px_rgba(255,26,26,0.3)] focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
+        className="w-full bg-primary text-primary-foreground hover:bg-primary/90 focus:bg-primary/90 py-6 h-auto rounded-xl text-base font-semibold focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background"
         aria-describedby={submitStatus !== "idle" ? "submit-status" : undefined}
       >
         {isSubmitting ? "Enviando..." : "Enviar Mensagem"}

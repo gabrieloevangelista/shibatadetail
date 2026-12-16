@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 
 import { useEffect, useRef, useState, useCallback } from "react"
 import Image from "next/image"
@@ -42,6 +42,11 @@ const graduateImages = [
 export function GraduatesCarousel() {
   const scrollRef = useRef<HTMLDivElement>(null)
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null)
+  const [loadedMap, setLoadedMap] = useState<Record<number, boolean>>({})
+
+  const markLoaded = useCallback((idx: number) => {
+    setLoadedMap((prev) => (prev[idx] ? prev : { ...prev, [idx]: true }))
+  }, [])
 
   const openLightbox = (index: number) => {
     setLightboxIndex(index % graduateImages.length)
@@ -123,26 +128,38 @@ export function GraduatesCarousel() {
             scrollBehavior: "smooth",
           }}
         >
-          {[...graduateImages, ...graduateImages].map((image, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => openLightbox(index)}
-              className="flex-shrink-0 relative rounded-2xl overflow-hidden border border-white/10 shadow-lg hover:border-primary/40 hover:shadow-2xl transition-all duration-300 cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-primary group"
-              style={{ width: "260px", height: "346px" }}
-              aria-label={`Abrir imagem: ${image.alt}`}
-            >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                className="object-cover transition-transform duration-500 group-hover:scale-105"
-                sizes="260px"
-                unoptimized
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
-            </button>
-          ))}
+          {[...graduateImages, ...graduateImages].map((image, index) => {
+            const isLoaded = Boolean(loadedMap[index])
+            return (
+              <button
+                key={index}
+                type="button"
+                onClick={() => openLightbox(index)}
+                className="flex-shrink-0 relative rounded-2xl overflow-hidden border border-white/10 bg-[#121216] hover:border-primary/40 transition-all duration-300 cursor-zoom-in focus:outline-none focus:ring-2 focus:ring-primary group"
+                style={{ width: "260px", height: "346px" }}
+                aria-label={`Abrir imagem: ${image.alt}`}
+              >
+                {!isLoaded && (
+                  <div className="absolute inset-0 bg-white/[0.04] animate-pulse pointer-events-none">
+                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/[0.06] to-transparent animate-shimmer" />
+                  </div>
+                )}
+                <Image
+                  src={image.src}
+                  alt={image.alt}
+                  fill
+                  loading="lazy"
+                  onLoad={() => markLoaded(index)}
+                  className={`object-cover transition-all duration-500 group-hover:scale-105 ${
+                    isLoaded ? "opacity-100" : "opacity-0"
+                  }`}
+                  sizes="260px"
+                  unoptimized
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent pointer-events-none" />
+              </button>
+            )
+          })}
         </div>
 
         <style jsx global>{`

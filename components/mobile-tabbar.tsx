@@ -1,4 +1,4 @@
-"use client"
+﻿"use client"
 import { Home, Settings, GraduationCap, Phone, Image } from "lucide-react"
 import Link from "next/link"
 import type React from "react"
@@ -50,7 +50,7 @@ export function MobileTabbar() {
       role="navigation"
       aria-label="Navegação principal móvel"
     >
-      <div className="bg-black/85 backdrop-blur-xl border-t border-white/[0.08] px-3 py-2 shadow-[0_-8px_30px_rgba(0,0,0,0.5)]">
+      <div className="bg-black/85 backdrop-blur-xl border-t border-white/[0.08] px-3 py-2">
         <div className="flex items-center justify-around max-w-sm mx-auto">
           {tabItems.map((item) => {
             const Icon = item.icon
